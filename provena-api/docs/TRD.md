@@ -71,7 +71,7 @@ The two tiers communicate exclusively through the versioned REST API. They are d
 | Container orchestration | Docker Compose (dev), Render/Railway (prod) | Simple enough for solo operator; upgradeable to Kubernetes |
 | CI/CD | GitHub Actions | Already in use; free for public repos |
 | DNS and CDN | Cloudflare | Free DDoS protection, TLS termination, caching |
-| Monitoring | Sentry (errors) + Grafana + Prometheus | Full observability stack |
+| Monitoring | GlitchTip (errors) + Grafana + Prometheus | Full observability stack |
 | Log aggregation | Loki (self-hosted) or Papertrail | Centralised logs searchable by request ID |
 | Secret management | Environment variables (dev); provider secrets store (prod) | No secrets in code or Docker images |
 
@@ -349,7 +349,7 @@ All services available locally; no external services required for basic developm
 | Redis | Render Redis or Upstash |
 | File storage | Cloudflare R2 (S3-compatible, cheaper egress) |
 | Email | SendGrid free tier initially |
-| Error tracking | Sentry (free tier) |
+| Error tracking | GlitchTip (Sentry SDK compatible) |
 | CDN and DNS | Cloudflare |
 
 ### Production (scaled)

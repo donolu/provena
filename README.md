@@ -68,7 +68,7 @@ Provena is a multi-supplier marketplace platform for the UK market. It connects 
 | Payments | Stripe API + Stripe Connect |
 | Storage | AWS S3 / Cloudflare R2 |
 | Email | SendGrid / AWS SES / Resend |
-| Error tracking | Sentry (backend + frontend) |
+| Error tracking | GlitchTip, via Sentry SDKs (backend + frontend) |
 | Reverse proxy | Nginx 1.27 |
 | Container runtime | Docker + Docker Compose |
 
