@@ -36,7 +36,7 @@ Copy the output directly into `DJANGO_SECRET_KEY`. Never reuse a key across envi
 | Service | What you need | Notes |
 |---|---|---|
 | **Email (Resend, SendGrid, or AWS SES)** | SMTP host, port, user, password, from-address | Without this, no transactional emails are sent |
-| **Sentry** | DSN for backend, DSN for frontend (can be same project) | Error tracking and performance monitoring |
+| **GlitchTip** (Sentry SDK compatible) | DSN for backend, DSN for frontend (can be same project) | Error tracking and performance monitoring |
 | **Cloudflare** | Domain configured, TLS Full (strict) | DNS, TLS termination, CDN, DDoS protection |
 
 ### For Media Uploads
@@ -98,7 +98,7 @@ AWS_STORAGE_BUCKET_NAME=provena-media
 AWS_S3_REGION_NAME=eu-west-2        # or auto for Cloudflare R2
 
 # Monitoring
-SENTRY_DSN=https://...@sentry.io/...
+SENTRY_DSN=https://...@app.glitchtip.com/...
 
 # Full-text search (Typesense). The self-host compose defaults TYPESENSE_HOST
 # to the bundled `typesense` service, so search is ON by default there; set
@@ -121,7 +121,7 @@ DJANGO_SETTINGS_MODULE=config.settings.production
 ```env
 NEXT_PUBLIC_API_URL=https://api.yourdomain.com/api/v1
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_live_...
-NEXT_PUBLIC_SENTRY_DSN=https://...@sentry.io/...
+NEXT_PUBLIC_SENTRY_DSN=https://...@app.glitchtip.com/...
 ```
 
 ---
@@ -455,14 +455,14 @@ docker compose exec api sh -c 'DATABASE_URL="$DIRECT_DATABASE_URL" python manage
 
 ## Monitoring and Alerting
 
-### Sentry
+### GlitchTip
 
-With `SENTRY_DSN` set, Sentry captures:
+Both apps use the Sentry SDKs, pointed at GlitchTip. With `SENTRY_DSN` (API) and `NEXT_PUBLIC_SENTRY_DSN` (web, needed at build time) set, it captures:
 - All unhandled exceptions in Django (including Celery tasks)
-- All unhandled exceptions in Next.js (via `global-error.tsx`)
+- Unhandled exceptions in Next.js (browser, server and edge)
 - Performance traces (configured in `settings/production.py`)
 
-Set up Sentry alerts for:
+Set up GlitchTip alerts for:
 - Error frequency thresholds
 - Performance regressions (P95 response time)
 - Celery task failure rates

@@ -159,6 +159,8 @@ services:
     build:
       context: ./provena-web
       target: runner
+      args:
+        NEXT_PUBLIC_SENTRY_DSN: ${SENTRY_DSN:-}
     environment:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://nginx}
       # Internal address for server-side calls from Next route handlers (e.g. /api/session);
