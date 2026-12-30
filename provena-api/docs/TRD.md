@@ -28,7 +28,7 @@ The two tiers communicate exclusively through the versioned REST API. They are d
 | Component | Choice | Justification |
 |---|---|---|
 | Language | Python 3.12 | Stable, well-supported, strong ecosystem for web and data |
-| Framework | Django 5.1 | Batteries-included ORM, auth, admin, migrations |
+| Framework | Django 5.2 LTS | Batteries-included ORM, auth, admin, migrations |
 | API layer | Django REST Framework 3.17 | Industry standard for Django APIs; browsable API for development |
 | API schema | drf-spectacular | OpenAPI 3 schema; TypeScript types generated for the frontend |
 | Auth tokens | djangorestframework-simplejwt | JWT access + refresh tokens with rotation; refresh token in an HttpOnly cookie |

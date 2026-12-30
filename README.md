@@ -61,7 +61,7 @@ Provena is a multi-supplier marketplace platform for the UK market. It connects 
 
 | Layer | Technology |
 |---|---|
-| API | Django 5.1 + Django REST Framework 3.15 |
+| API | Django 5.2 LTS + Django REST Framework 3.15 |
 | Task queue | Celery 5.4 + Redis 7 |
 | Database | PostgreSQL 16 |
 | Frontend | Next.js 16 (App Router, SSR + ISR) |
