@@ -54,8 +54,8 @@ jobs:
           DJANGO_SETTINGS_MODULE: config.settings.development
           DATABASE_URL: postgres://provena:provena@localhost:5432/provena_test
           REDIS_URL: redis://localhost:6379/0
-          SECRET_KEY: ci-not-secret
-          DEBUG: 'True'
+          DJANGO_SECRET_KEY: ci-not-secret
+          DJANGO_DEBUG: 'True'
         run: |
           python manage.py migrate --run-syncdb
           python manage.py runserver 0.0.0.0:8000 &
