@@ -75,7 +75,7 @@ jobs:
       # app), so install the runner's web dependencies and browser here.
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           cache: npm
           cache-dependency-path: provena-web/package-lock.json
 
