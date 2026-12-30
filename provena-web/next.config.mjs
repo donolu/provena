@@ -1,4 +1,4 @@
-import { withSentryConfig } from '@sentry/nextjs'
+import { withSentryConfig } from '@sentry/nextjs/config'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -31,6 +31,5 @@ export default withSentryConfig(nextConfig, {
   // Upload source maps only in CI/production
   telemetry: false,
   // Disable auto-instrumentation file injection when DSN is not set
-  autoInstrumentServerFunctions: false,
-  hideSourceMaps: true,
+  webpack: { autoInstrument: { serverFunctions: false } },
 })
