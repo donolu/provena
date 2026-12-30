@@ -26,7 +26,7 @@ This approach avoids the operational overhead of microservices (distributed trac
                                        │              │
                           ┌────────────▼──┐  ┌────────▼──────────┐
                           │  provena-web  │  │   provena-api     │
-                          │  Next.js 14   │  │   Django 5.1      │
+                          │  Next.js 14   │  │   Django 5.2 LTS   │
                           │  (Vercel /    │  │   DRF             │
                           │   Render)     │  │   (Render)        │
                           └───────────────┘  └──────┬────────────┘
